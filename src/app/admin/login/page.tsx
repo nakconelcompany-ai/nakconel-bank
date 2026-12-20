@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useState } from 'react';
 
 export default function AdminLoginPage() {
@@ -54,7 +55,7 @@ export default function AdminLoginPage() {
         </form>
 
         <p style={{ textAlign:'center', marginTop:20, fontSize:12, color:'#82736b' }}>
-          <a href="/" style={{ color:'#651719', textDecoration:'none' }}>← Back to Nakconel Bank</a>
+          <Link href="/" style={{ color:'#651719', textDecoration:'none' }}>← Back to Nakconel Bank</Link>
         </p>
       </div>
     </div>
