@@ -17,6 +17,8 @@ export function useTheme() {
       saved = localStorage.getItem('nkc_theme') === 'dark' ? 'dark' : 'light';
     } catch { /* Use light theme when storage is unavailable. */ }
     document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : '');
+    // Load the saved browser preference after mount to avoid hydration mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDark(saved === 'dark');
   }, []);
 
