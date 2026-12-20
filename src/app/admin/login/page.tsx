@@ -1,10 +1,9 @@
 'use client';
+import Link from 'next/link';
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 
 export default function AdminLoginPage() {
-  const router   = useRouter();
-  const [email, setEmail]       = useState('nakconelcompany@gmail.com');
+  const [email, setEmail]       = useState('');
   const [password, setPassword] = useState('');
   const [err, setErr]           = useState('');
   const [loading, setLoading]   = useState(false);
@@ -20,7 +19,7 @@ export default function AdminLoginPage() {
       });
       const json = await res.json();
       if (!res.ok || !json.success) { setErr(json.error ?? 'Login failed'); return; }
-      router.push('/admin');
+      window.location.assign('/admin');
     } catch {
       setErr('Could not connect. Please try again.');
     } finally { setLoading(false); }
@@ -56,7 +55,7 @@ export default function AdminLoginPage() {
         </form>
 
         <p style={{ textAlign:'center', marginTop:20, fontSize:12, color:'#82736b' }}>
-          <a href="/" style={{ color:'#651719', textDecoration:'none' }}>← Back to Nakconel Bank</a>
+          <Link href="/" style={{ color:'#651719', textDecoration:'none' }}>← Back to Nakconel Bank</Link>
         </p>
       </div>
     </div>
